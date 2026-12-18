@@ -25,7 +25,9 @@ dist/
 *.tsbuildinfo
 
 # IDE
-.vscode/
+!.vscode/
+.vscode/*
+!.vscode/extensions.json
 .idea/
 *.swp
 *.swo
