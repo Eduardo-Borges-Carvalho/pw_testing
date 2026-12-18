@@ -13,19 +13,26 @@ test.describe('Example Test Suite', () => {
   });
 
   test('should load home page successfully', async ({ page }) => {
-    await homePage.navigateTo(testData.urls.homePage);
+    await homePage.goto();
     await homePage.mainFeaturesMainPage();
-    await expect(homePage.header).toBeTruthy();
   });
 
   test('should open the login page', async ({ page }) => {
-    await homePage.navigateTo(testData.urls.homePage);
+    await homePage.goto();
+    await homePage.mainFeaturesMainPage();
     await homePage.goToSignInPage();
     await loginPage.isLoginFormVisible();
   });
 
+  test('should show error message when invalid email formats is entered', async ({ page }) => {
+    await loginPage.goto();
+    await loginPage.isLoginFormVisible();
+    await loginPage.login(testData.users.invalidEmail.email, testData.users.invalidEmail.password);
+    await loginPage.getFormatErrorMessage();
+  });
+
   test('should show error message when invalid credentials are entered', async ({ page }) => {
-    await homePage.navigateTo(testData.urls.homePage);
+    await homePage.goto();
     await homePage.goToSignInPage();
     await loginPage.isLoginFormVisible();
     await loginPage.login(testData.users.invalidUser.email, testData.users.invalidUser.password);

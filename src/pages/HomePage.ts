@@ -6,37 +6,39 @@ export class HomePage extends BasePage {
   readonly navigationMenu: Locator;
   readonly searchInput: Locator;
   readonly searchButton: Locator;
+  readonly cleanSearchButton: Locator;
   readonly productGrid: Locator;
   readonly footer: Locator;
-  firstSubtitle: Locator;
-  rentersLink: Locator;
-  ownersOperatorsLink: Locator;
+  notificationBar: Locator;
   signInLink: Locator;
 
 
   constructor(page: Page) {
     super(page);
-    this.header = page.locator('#navigation').getByRole('img').first();
-    this.navigationMenu = page.locator('nav');
-    this.searchInput = page.locator('input[type="search"]');
-    this.searchButton = page.locator('button[type="submit"]');
+    this.header = page.locator('#Layer_1');
+    this.navigationMenu = page.locator('navbar-toggler');
+    this.searchInput = page.locator('#search-query');
+    this.searchButton = page.getByRole('button', { name: 'Search' });
+    this.cleanSearchButton = page.getByTestId('search-reset');
     this.productGrid = page.locator('.product-grid');
     this.footer = page.locator('footer');
-    this.firstSubtitle = page.locator('h1');
-    this.rentersLink = page.getByLabel('Main navigation').getByRole('link');
-    this.ownersOperatorsLink = page.getByLabel('Main navigation').getByRole('button');
-    this.signInLink = page.locator('#navigation').getByRole('link', { name: 'Sign In' });
+    this.notificationBar = page.getByText('Practice Black Box Testing & Bug Hunting');
+    this.signInLink = page.getByRole('link', { name: 'Sign In' });
+  }
+
+  async goto() {
+    await this.page.goto('/');
   }
 
   async mainFeaturesMainPage(): Promise<void> {
     await expect(this.header).toBeVisible();
-    await expect(this.firstSubtitle).toContainText('A second chance to secure your dream home');
-    await expect(this.rentersLink).toContainText('Renters');
-    await expect(this.ownersOperatorsLink).toContainText('Owners & Operators');
+    await expect(this.notificationBar).toBeVisible();
   }
 
   async goToSignInPage(): Promise<void> {
-    await this.clickElement(this.signInLink);
+    //await this.clickElement(this.navigationMenu);
+    //await this.signInLink.toBeEnabled();
+    await this.signInLink.click();
   }
 
   async searchForProduct(searchTerm: string): Promise<void> {
@@ -44,15 +46,15 @@ export class HomePage extends BasePage {
     await this.clickElement(this.searchButton);
   }
 
-  async getProductCount(): Promise<number> {
-    const products = this.page.locator('.product-item');
-    return await products.count();
-  }
+  // async getProductCount(): Promise<number> {
+  //   const products = this.page.locator('.product-item');
+  //   return await products.count();
+  // }
 
-  async clickProductByIndex(index: number): Promise<void> {
-    const product = this.page.locator('.product-item').nth(index);
-    await this.clickElement(product);
-  }
+  // async clickProductByIndex(index: number): Promise<void> {
+  //   const product = this.page.locator('.product-item').nth(index);
+  //   await this.clickElement(product);
+  // }
 
   async isNavigationMenuVisible(): Promise<boolean> {
     return await this.isElementVisible(this.navigationMenu);

@@ -6,6 +6,10 @@ export const testData = {
       firstName: 'John',
       lastName: 'Doe'
     },
+    invalidEmail: {
+      email: 'invalidExample.com',
+      password: 'wrongpassword'
+    },
     invalidUser: {
       email: 'invalid@example.com',
       password: 'wrongpassword'
@@ -17,10 +21,10 @@ export const testData = {
       price: '$29.99',
       description: 'This is a sample product for testing'
     }
-  },
+  }/*,
   urls: {
-    homePage: 'https://www.theguarantors.com/',
+    homePage: 'https://practicesoftwaretesting.com/',
     loginPage: 'https://www.theguarantors.com/login',
     productPage: 'https://www.theguarantors.com/products'
-  }
+  }*/
 };

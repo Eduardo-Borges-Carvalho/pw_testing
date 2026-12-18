@@ -5,18 +5,24 @@ export class LoginPage extends BasePage {
   readonly emailInput: Locator;
   readonly passwordInput: Locator;
   readonly loginButton: Locator;
-  readonly errorMessage: Locator;
+  readonly emailFormatErrorMessage: Locator;
+  readonly invalidCredentialsErrorMessage: Locator;
   readonly forgotPasswordLink: Locator;
   readonly registerLink: Locator;
 
   constructor(page: Page) {
     super(page);
-    this.emailInput = page.getByRole('textbox', { name: 'Email address' });
-    this.passwordInput =  page.getByRole('textbox', { name: 'Password' });
-    this.loginButton = page.getByRole('button', { name: 'Sign In' });
-    this.errorMessage = page.locator('#error-element-password');
-    this.forgotPasswordLink = page.locator('a[href*="forgot-password"]');
-    this.registerLink = page.locator('a[href*="register"]');
+    this.emailInput = page.getByLabel(/^Email address/);
+    this.passwordInput = page.getByLabel(/^Password/);
+    this.loginButton = page.getByRole('button', { name: 'Login' });
+    this.emailFormatErrorMessage = page.locator('#email-error');
+    this.invalidCredentialsErrorMessage = page.locator('[data-test="login-error"]');
+    this.forgotPasswordLink = page.getByRole('link', { name: 'Forgot your Password?' });
+    this.registerLink = page.getByRole('link', { name: 'Register your account' });
+  }
+
+  async goto() {
+    await this.page.goto('/auth/login');
   }
 
   async login(email: string, password: string): Promise<void> {
@@ -25,10 +31,14 @@ export class LoginPage extends BasePage {
     await this.clickElement(this.loginButton);
   }
 
+  async getFormatErrorMessage(): Promise<void> {
+    await this.waitForElement(this.emailFormatErrorMessage);
+    await expect(this.emailFormatErrorMessage).toContainText('Email format is invalid');
+  }
+
   async getErrorMessage(): Promise<void> {
-    await this.waitForElement(this.errorMessage);
-    await expect(this.errorMessage).toContainText('Wrong email or password');
-    await expect(this.page.getByRole('textbox', { name: 'Password' })).toHaveAttribute('aria-invalid', 'true');
+    await this.waitForElement(this.invalidCredentialsErrorMessage);
+    await expect(this.invalidCredentialsErrorMessage).toContainText('Invalid email or password');
   }
 
   async clickForgotPassword(): Promise<void> {
@@ -39,9 +49,9 @@ export class LoginPage extends BasePage {
     await this.clickElement(this.registerLink);
   }
 
-  async isLoginFormVisible(): Promise<boolean> {
-    return await this.isElementVisible(this.emailInput) && 
-           await this.isElementVisible(this.passwordInput) && 
-           await this.isElementVisible(this.loginButton);
+  async isLoginFormVisible(): Promise<void> {
+    await expect(this.emailInput).toBeVisible();
+    await expect(this.passwordInput).toBeVisible();
+    await expect(this.loginButton).toBeVisible();
   }
 }
