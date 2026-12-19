@@ -3,7 +3,8 @@ import { HomePage } from '../../src/pages/HomePage';
 import { LoginPage } from '../../src/pages/LoginPage';
 import { testData } from '../fixtures/test-data';
 
-test.describe('Example Test Suite', () => {
+test.describe('User Test Suite',{ tag: '@parallel' }, () => {
+  test.describe.configure({ mode: 'parallel' });
   let homePage: HomePage;
   let loginPage: LoginPage;
 
