@@ -6,6 +6,20 @@ export const testData = {
       firstName: 'John',
       lastName: 'Doe'
     },
+    completeUser: {
+      "first_name":"Eduardo",
+      "last_name":"Teste",
+      "dob":"1980-10-10",
+      "phone":"21999328354",
+      "email":"ed_kna@hotmail.com",
+      "password":"Pabecido1!",
+      "address":{
+        "street":"R. Maximiano Amaral",
+        "city":"Vila Melinda do Norte",
+        "state":"Bahia",
+        "country":"BR",
+        "postal_code":"20271065"}
+    },
     invalidEmail: {
       email: 'invalidExample.com',
       password: 'wrongpassword'
