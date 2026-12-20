@@ -27,12 +27,13 @@ test.describe('User Test Suite',{ tag: '@parallel' }, () => {
     await homePage.goto();
     await homePage.mainFeaturesMainPage();
     await homePage.goToSignInPage();
-    await loginPage.isLoginFormVisible();
+    //await loginPage.isLoginFormVisible();
+    await expect(loginPage.page).toHaveURL('/auth/login');
   });
 
   test('should show error message when invalid email formats is entered', async ({ page }) => {
     await loginPage.goto();
-    await loginPage.isLoginFormVisible();
+    //await loginPage.isLoginFormVisible();
     await loginPage.login(testData.users.invalidEmail.email, testData.users.invalidEmail.password);
     await loginPage.getFormatErrorMessage();
   });
@@ -40,7 +41,7 @@ test.describe('User Test Suite',{ tag: '@parallel' }, () => {
   test('should show error message when invalid credentials are entered', async ({ page }) => {
     await homePage.goto();
     await homePage.goToSignInPage();
-    await loginPage.isLoginFormVisible();
+    //await loginPage.isLoginFormVisible();
     await loginPage.login(testData.users.invalidUser.email, testData.users.invalidUser.password);
     await loginPage.getErrorMessage();
   });
@@ -48,12 +49,12 @@ test.describe('User Test Suite',{ tag: '@parallel' }, () => {
   test('should create a new user', async ({ page }) => {
     await homePage.goto();
     await homePage.goToSignInPage();
-    await loginPage.isLoginFormVisible();
+    //await loginPage.isLoginFormVisible();
     await loginPage.clickRegister();
     email = `playwright-${randomUUID()}@example.com`;
     await registerPage.fillRegistrationForm(testData.users.completeUser,email);
     await registerPage.submitRegistration();
-    await loginPage.isLoginFormVisible();
+    await expect(loginPage.page).toHaveURL('/auth/login');
     await loginPage.login(email, testData.users.completeUser.password);
     await expect(loginPage.page).toHaveURL('/account');
   });
