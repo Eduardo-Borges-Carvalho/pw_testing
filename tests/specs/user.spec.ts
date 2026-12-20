@@ -1,16 +1,21 @@
 import { test, expect } from '@playwright/test';
 import { HomePage } from '../../src/pages/HomePage';
 import { LoginPage } from '../../src/pages/LoginPage';
+import { RegisterPage } from '../../src/pages/RegisterPage';
 import { testData } from '../fixtures/test-data';
+import { randomUUID } from 'node:crypto';
 
 test.describe('User Test Suite',{ tag: '@parallel' }, () => {
   test.describe.configure({ mode: 'parallel' });
   let homePage: HomePage;
   let loginPage: LoginPage;
+  let registerPage: RegisterPage;
+  let email: string;
 
   test.beforeEach(async ({ page }) => {
     homePage = new HomePage(page);
     loginPage = new LoginPage(page);
+    registerPage = new RegisterPage(page);
   });
 
   test('should load home page successfully', async ({ page }) => {
@@ -38,5 +43,18 @@ test.describe('User Test Suite',{ tag: '@parallel' }, () => {
     await loginPage.isLoginFormVisible();
     await loginPage.login(testData.users.invalidUser.email, testData.users.invalidUser.password);
     await loginPage.getErrorMessage();
+  });
+
+  test('should create a new user', async ({ page }) => {
+    await homePage.goto();
+    await homePage.goToSignInPage();
+    await loginPage.isLoginFormVisible();
+    await loginPage.clickRegister();
+    email = `playwright-${randomUUID()}@example.com`;
+    await registerPage.fillRegistrationForm(testData.users.completeUser,email);
+    await registerPage.submitRegistration();
+    await loginPage.isLoginFormVisible();
+    await loginPage.login(email, testData.users.completeUser.password);
+    await expect(loginPage.page).toHaveURL('/account');
   });
 });
