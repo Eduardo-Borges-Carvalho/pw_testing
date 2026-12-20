@@ -35,10 +35,5 @@ export const testData = {
       price: '$29.99',
       description: 'This is a sample product for testing'
     }
-  }/*,
-  urls: {
-    homePage: 'https://practicesoftwaretesting.com/',
-    loginPage: 'https://www.theguarantors.com/login',
-    productPage: 'https://www.theguarantors.com/products'
-  }*/
+  }
 };

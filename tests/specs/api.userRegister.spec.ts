@@ -21,18 +21,28 @@ const user = {
                 postal_code: testData.users.completeUser.address.postal_code
             },
         };
+const updatedUser = {
+            first_name: testData.users.validUser.firstName,
+            last_name: testData.users.completeUser.last_name,
+            dob: testData.users.completeUser.dob,
+            phone: testData.users.completeUser.phone,
+            email: email,
+            password: testData.users.completeUser.password,
+            address: {
+                street: testData.users.completeUser.address.street,
+                city: testData.users.completeUser.address.city,
+                state: testData.users.completeUser.address.state,
+                country: testData.users.completeUser.address.country,
+                postal_code: testData.users.completeUser.address.postal_code
+            },
+        };        
 
 let bearerToken: string | undefined;
 let id: string | undefined;
 
 test.describe('API for automation exercise from practicesoftwaretesting.com',{ tag: '@serial' }, () => {
     test.describe.configure({ mode: 'serial' });
-    test('should register a new user and log in', async ({ request }, testInfo) => {
-        test.skip(
-            testInfo.project.name !== 'chromium',
-            'Run this API test once to avoid duplicate remote registrations',
-        );
-
+    test('should register a new user and log in', async ({ request }) => {
         const registerResponse = await request.post(
             `${apiBaseUrl}/users/register`,
             { data: user },
@@ -90,21 +100,7 @@ test.describe('API for automation exercise from practicesoftwaretesting.com',{ t
         if (!bearerToken) {
             throw new Error('Cannot fetch user info before obtaining the access token');
         }
-        const updatedUser = {
-            first_name: testData.users.validUser.firstName,
-            last_name: testData.users.completeUser.last_name,
-            dob: testData.users.completeUser.dob,
-            phone: testData.users.completeUser.phone,
-            email: email,
-            password: testData.users.completeUser.password,
-            address: {
-                street: testData.users.completeUser.address.street,
-                city: testData.users.completeUser.address.city,
-                state: testData.users.completeUser.address.state,
-                country: testData.users.completeUser.address.country,
-                postal_code: testData.users.completeUser.address.postal_code
-            },
-        };
+        
         const updateResponse = await request.put(`${apiBaseUrl}/users/${id}`,
             {   
                 headers: {
