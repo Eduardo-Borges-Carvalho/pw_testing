@@ -37,17 +37,25 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
+      testIgnore: '**/tests/specs/api.*.spec.ts',
       use: { ...devices['Desktop Chrome'] },
     },
 
     {
       name: 'firefox',
+      testIgnore: '**/tests/specs/api.*.spec.ts',
       use: { ...devices['Desktop Firefox'] },
     },
 
     {
       name: 'webkit',
+      testIgnore: '**/tests/specs/api.*.spec.ts',
       use: { ...devices['Desktop Safari'] },
+    },
+
+    {
+      name: 'api',
+      testMatch: '**/tests/specs/api.*.spec.ts',
     },
 
     /* Test against mobile viewports. */
