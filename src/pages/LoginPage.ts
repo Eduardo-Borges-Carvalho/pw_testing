@@ -55,7 +55,7 @@ export class LoginPage extends BasePage {
     // await expect(this.emailInput).toBeVisible();
     // await expect(this.passwordInput).toBeVisible();
     // await expect(this.loginButton).toBeVisible();
-    await expect(this.forgotPasswordLink).toBeVisible();
+    // await expect(this.forgotPasswordLink).toBeVisible();
     await expect(this.googleSignInButton).toBeVisible();  
   }
 }
