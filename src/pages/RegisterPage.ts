@@ -14,7 +14,8 @@ export class RegisterPage extends BasePage {
   readonly passwordInput: Locator;
   readonly registerButton: Locator;
   readonly streetInput: Locator;
-  readonly adressLookupNotification: Locator;
+  readonly cityInput: Locator;
+  readonly stateInput: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -30,7 +31,8 @@ export class RegisterPage extends BasePage {
     this.passwordInput = page.locator('[data-test="password"]');
     this.registerButton = page.locator('[data-test="register-submit"]');
     this.streetInput = page.getByRole('textbox', {name: 'Street'})
-    this.adressLookupNotification = page.getByRole('status', {name: ''});
+    this.cityInput = page.getByRole('textbox', {name: 'City'});
+    this.stateInput = page.getByRole('textbox', {name: 'State'});
   }
 
   async goto() {
@@ -45,16 +47,17 @@ export class RegisterPage extends BasePage {
     await this.fillInput(this.postalCodeInput, userData.address.postal_code);
     await this.fillInput(this.houseNumberInput, '222');
     await this.phoneInput.click();
-    await expect(this.adressLookupNotification).toBeVisible();
+    await expect(this.streetInput).toHaveValue(userData.address.street);
+    await expect(this.cityInput).toHaveValue(userData.address.city);
+    await expect(this.stateInput).toHaveValue(userData.address.state);
     await this.fillInput(this.phoneInput, userData.phone);
     await this.fillInput(this.emailInput, email);
     await this.fillInput(this.passwordInput, userData.password);
   }
 
   async submitRegistration() {
-    await expect(this.adressLookupNotification).toBeHidden();
     await expect(this.registerButton).toBeEnabled();
-    this.registerButton.click();
+    await this.registerButton.click();
   }
 }
 
