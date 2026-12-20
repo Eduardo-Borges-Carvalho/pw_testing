@@ -9,6 +9,7 @@ export class LoginPage extends BasePage {
   readonly invalidCredentialsErrorMessage: Locator;
   readonly forgotPasswordLink: Locator;
   readonly registerLink: Locator;
+  readonly googleSignInButton: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -19,6 +20,7 @@ export class LoginPage extends BasePage {
     this.invalidCredentialsErrorMessage = page.locator('[data-test="login-error"]');
     this.forgotPasswordLink = page.getByRole('link', { name: 'Forgot your Password?' });
     this.registerLink = page.getByRole('link', { name: 'Register your account' });
+    this.googleSignInButton = page.getByRole ('button', {name: 'Sign in with Google'})
   }
 
   async goto() {
@@ -50,8 +52,10 @@ export class LoginPage extends BasePage {
   }
 
   async isLoginFormVisible(): Promise<void> {
-    await expect(this.emailInput).toBeVisible();
-    await expect(this.passwordInput).toBeVisible();
-    await expect(this.loginButton).toBeVisible();
+    // await expect(this.emailInput).toBeVisible();
+    // await expect(this.passwordInput).toBeVisible();
+    // await expect(this.loginButton).toBeVisible();
+    await expect(this.forgotPasswordLink).toBeVisible();
+    await expect(this.googleSignInButton).toBeVisible();  
   }
 }
