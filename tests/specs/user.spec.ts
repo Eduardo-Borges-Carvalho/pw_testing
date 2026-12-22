@@ -48,7 +48,7 @@ test.describe('User Test Suite',{ tag: '@serial' }, () => {
     await loginPage.getErrorMessage();
   });
 
-  test('should create a new user', async ({ page }) => {
+  test('should create a new user', { tag: '@live-site' }, async ({ page }) => {
     await homePage.goto();
     await homePage.goToSignInPage();
     await expect(loginPage.page).toHaveURL('/auth/login');
@@ -60,7 +60,7 @@ test.describe('User Test Suite',{ tag: '@serial' }, () => {
     await expect(loginPage.page).toHaveURL('/account');
   });
 
-  test('should log off', async ({page}) => {
+  test('should log off', { tag: '@live-site' }, async ({page}) => {
     await loginPage.goto();
     await expect(loginPage.page).toHaveURL('/auth/login');
     await loginPage.clickRegister();
