@@ -6,8 +6,8 @@ import { AccountPage} from '../../src/pages/AccountPage';
 import { testData } from '../fixtures/test-data';
 import { randomUUID } from 'node:crypto';
 
-test.describe('User Test Suite',{ tag: '@parallel' }, () => {
-  test.describe.configure({ mode: 'parallel' });
+test.describe('User Test Suite',{ tag: '@serial' }, () => {
+  test.describe.configure({ mode: 'serial' });
   let homePage: HomePage;
   let loginPage: LoginPage;
   let registerPage: RegisterPage;
