@@ -13,8 +13,8 @@ export class LoginPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-    this.emailInput = page.locator('#email');
-    this.passwordInput = page.getByLabel(/^Password/);
+    this.emailInput = page.getByRole('textbox',{name: 'email'});
+    this.passwordInput = page.getByRole('textbox',{name: 'Password'});
     this.loginButton = page.getByRole('button', { name: 'Login' });
     this.emailFormatErrorMessage = page.locator('#email-error');
     this.invalidCredentialsErrorMessage = page.locator('[data-test="login-error"]');
@@ -28,8 +28,7 @@ export class LoginPage extends BasePage {
   }
 
   async login(email: string, password: string): Promise<void> {
-    //await this.fillInput(this.emailInput, email);
-    //await this.fillInput(this.passwordInput, password);
+    await this.emailInput.isEnabled();
     await this.emailInput.fill(email);
     await this.passwordInput.fill(password);
     await this.clickElement(this.loginButton);

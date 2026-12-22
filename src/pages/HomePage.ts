@@ -36,8 +36,6 @@ export class HomePage extends BasePage {
   }
 
   async goToSignInPage(): Promise<void> {
-    //await this.clickElement(this.navigationMenu);
-    //await this.signInLink.toBeEnabled();
     await this.signInLink.click();
   }
 
