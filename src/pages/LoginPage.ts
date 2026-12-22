@@ -28,7 +28,7 @@ export class LoginPage extends BasePage {
   }
 
   async login(email: string, password: string): Promise<void> {
-    await this.emailInput.isEnabled();
+    await this.emailInput.isEditable();
     await this.emailInput.fill(email);
     await this.passwordInput.fill(password);
     await this.clickElement(this.loginButton);
