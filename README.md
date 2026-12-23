@@ -66,6 +66,9 @@ A modern end-to-end testing framework using Playwright and TypeScript for robust
 # Run all tests
 npm test
 
+# Run tests that create accounts on the public practice site
+npm run test:live-site
+
 # Run tests in headed mode (see browser)
 npm run test:headed
 
@@ -151,6 +154,11 @@ Edit `playwright.config.ts` to customize:
 - **Retries**: Set retry behavior
 - **Parallelism**: Configure parallel execution
 - **Reporting**: Customize test reports
+
+The `@live-site` account-creation and logout tests target the public practice site.
+The default GitHub Actions run excludes them because the site may show bot
+verification to CI browsers. Run them locally with `npm run test:live-site`;
+they may still be blocked by the site's security checks.
 
 ### TypeScript Configuration
 
@@ -265,7 +273,7 @@ jobs:
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
     - name: Run Playwright tests
-      run: npx playwright test
+      run: npx playwright test --grep-invert @live-site
     - uses: actions/upload-artifact@v3
       if: always()
       with:
