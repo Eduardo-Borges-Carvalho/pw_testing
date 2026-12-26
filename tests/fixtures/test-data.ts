@@ -10,8 +10,8 @@ export const testData = {
       "first_name":"Eduardo",
       "last_name":"Teste",
       "dob":"1980-10-10",
-      "phone":"21999328354",
-      "email":"ed_kna@hotmail.com",
+      "phone":"21999556666",
+      "email":"ed@hotmail.com",
       "password":"Pabecido1!",
       "address":{
         "street":"R. Maximiano Amaral",
@@ -19,6 +19,20 @@ export const testData = {
         "state":"Bahia",
         "country":"BR",
         "postal_code":"20271065"}
+    },
+    updateUser: {
+      "first_name":"Carlos",
+      "last_name":"updated",
+      "dob":"1990-01-01",
+      "phone":"21999885555",
+      "email":"ed@gmail.com",
+      "password":"Pabecido2!",
+      "address":{
+        "street":"R. Carlos Prestes",
+        "city":"Lumiar",
+        "state":"Rio de Janeiro",
+        "country":"US",
+        "postal_code":"20222100"}
     },
     invalidEmail: {
       email: 'invalidExample.com',
