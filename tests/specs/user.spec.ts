@@ -6,8 +6,8 @@ import { AccountPage} from '../../src/pages/AccountPage';
 import { testData } from '../fixtures/test-data';
 import { randomUUID } from 'node:crypto';
 
-test.describe('User Test Suite',{ tag: '@serial' }, () => {
-  test.describe.configure({ mode: 'serial' });
+test.describe('User parallel Test Suite',{ tag: '@parallel' }, () => {
+  test.describe.configure({ mode: 'parallel' });
   let homePage: HomePage;
   let loginPage: LoginPage;
   let registerPage: RegisterPage;
@@ -58,6 +58,35 @@ test.describe('User Test Suite',{ tag: '@serial' }, () => {
     await expect(loginPage.page).toHaveURL('/auth/login');
     await loginPage.login(email, testData.users.completeUser.password);
     await expect(loginPage.page).toHaveURL('/account');
+  });
+
+  // test('should log off', { tag: '@live-site' }, async ({page}) => {
+  //   await loginPage.goto();
+  //   await expect(loginPage.page).toHaveURL('/auth/login');
+  //   await loginPage.clickRegister();
+  //   await registerPage.fillRegistrationForm(testData.users.completeUser,email);
+  //   await registerPage.submitRegistration();
+  //   await expect(loginPage.page).toHaveURL('/auth/login');
+  //   await loginPage.login(email, testData.users.completeUser.password);
+  //   await expect(loginPage.page).toHaveURL('/account');
+  //   await accountPage.signOff();
+  //   await expect(loginPage.page).toHaveURL('/auth/login');
+  // });
+});
+
+test.describe('User serial Test Suite',{ tag: '@serial' }, () => {
+  test.describe.configure({ mode: 'serial' });
+  let homePage: HomePage;
+  let loginPage: LoginPage;
+  let registerPage: RegisterPage;
+  let accountPage: AccountPage;
+  let email = `playwright-${randomUUID()}@example.com`;
+
+  test.beforeEach(async ({ page }) => {
+    homePage = new HomePage(page);
+    loginPage = new LoginPage(page);
+    registerPage = new RegisterPage(page);
+    accountPage = new AccountPage(page);
   });
 
   test('should log off', { tag: '@live-site' }, async ({page}) => {
