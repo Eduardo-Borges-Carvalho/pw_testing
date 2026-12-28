@@ -4,11 +4,14 @@
   "description": "A new Playwright + TypeScript automation testing project",
   "main": "index.js",
   "scripts": {
-    "test": "playwright test",
+    "test": "playwright test --grep-invert @live-site",
+    "test:all": "playwright test",
+    "test:ci": "npm test",
     "test:live-site": "playwright test --grep @live-site",
-    "test:headed": "playwright test --headed",
-    "test:ui": "playwright test --ui",
-    "test:debug": "playwright test --debug",
+    "typecheck": "tsc --noEmit",
+    "test:headed": "playwright test --headed --grep-invert @live-site",
+    "test:ui": "playwright test --ui --grep-invert @live-site",
+    "test:debug": "playwright test --debug --grep-invert @live-site",
     "test:report": "playwright show-report",
     "install:browsers": "playwright install",
     "codegen": "playwright codegen"

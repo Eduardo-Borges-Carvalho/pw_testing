@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { test, expect } from '@playwright/test';
 
 test.describe('API for automation exercise', () => {
@@ -22,43 +23,10 @@ test.describe('API for automation exercise', () => {
     }
   });
   // create account
-  test('POST /api/booking returns 200', async ({ request }) => {
-    //get Token
-    const authPayload = {
-      username: 'admin',
-      password: 'password123'
-    };
-    const authResponse = await request.post('https://restful-booker.herokuapp.com/auth', {
-      data: authPayload
-    });
-    const authJson = await authResponse.json();
-    const token = authJson.token;
-
-    //get the booking id
-    const IdParam = {
-      firstname: 'John',
-      lastname: 'Doe'
-    };
-    const getResponse = await request.get('https://restful-booker.herokuapp.com/booking', {
-      params: IdParam
-    });
-    const getJson = await getResponse.json();
-    const bookingId = getJson.bookingid;
-
-    // delete the booking if bookingId exists
-    if (bookingId && bookingId > 0) {
-      const deleteResponse = await request.delete('https://restful-booker.herokuapp.com/booking/'+ bookingId, {
-        headers: {
-          Authorization: token
-        }
-      });
-      expect(deleteResponse.status()).toBe(200);
-    }
-    
-    //add the booking data
+  test('POST /api/booking returns 200', { tag: '@live-site' }, async ({ request }) => {
     const dataPost = {
-      firstname : 'John',
-      lastname : 'Doe',
+      firstname: 'Playwright',
+      lastname: randomUUID(),
       totalprice : 111,
       depositpaid : true,
       bookingdates : {
@@ -73,9 +41,10 @@ test.describe('API for automation exercise', () => {
 
     expect(response.status()).toBe(200);
 
-    const textBody = await response.text();
-    expect(textBody).toBeTruthy();
-    expect(textBody).toContain('John');
+    const responseBody = await response.json();
+    expect(responseBody.bookingid).toBeGreaterThan(0);
+    expect(responseBody.booking.firstname).toBe(dataPost.firstname);
+    expect(responseBody.booking.lastname).toBe(dataPost.lastname);
   });
 });
 

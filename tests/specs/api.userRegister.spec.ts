@@ -1,46 +1,19 @@
-import { randomUUID } from 'node:crypto';
 import { expect, test } from '@playwright/test';
-import { testData } from '../fixtures/test-data';
+import { createUserFixture, testData } from '../fixtures/test-data';
 
 const apiBaseUrl =
     process.env.API_BASE_URL ?? 'https://api.practicesoftwaretesting.com';
 
-const email = `playwright-${randomUUID()}@example.com`;
-const user = {
-            first_name: testData.users.completeUser.first_name,
-            last_name: testData.users.completeUser.last_name,
-            dob: testData.users.completeUser.dob,
-            phone: testData.users.completeUser.phone,
-            email: email,
-            password: testData.users.completeUser.password,
-            address: {
-                street: testData.users.completeUser.address.street,
-                city: testData.users.completeUser.address.city,
-                state: testData.users.completeUser.address.state,
-                country: testData.users.completeUser.address.country,
-                postal_code: testData.users.completeUser.address.postal_code
-            },
-        };
+const user = createUserFixture();
 const updatedUser = {
-            first_name: testData.users.validUser.firstName,
-            last_name: testData.users.completeUser.last_name,
-            dob: testData.users.completeUser.dob,
-            phone: testData.users.completeUser.phone,
-            email: email,
-            password: testData.users.completeUser.password,
-            address: {
-                street: testData.users.completeUser.address.street,
-                city: testData.users.completeUser.address.city,
-                state: testData.users.completeUser.address.state,
-                country: testData.users.completeUser.address.country,
-                postal_code: testData.users.completeUser.address.postal_code
-            },
-        };        
+    ...user,
+    first_name: testData.users.validUser.firstName,
+};
 
 let bearerToken: string | undefined;
 let id: string | undefined;
 
-test.describe('API for automation exercise from practicesoftwaretesting.com',{ tag: '@serial' }, () => {
+test.describe('API for automation exercise from practicesoftwaretesting.com', { tag: ['@serial', '@live-site'] }, () => {
     test.describe.configure({ mode: 'serial' });
     test('should register a new user and log in', async ({ request }) => {
         const registerResponse = await request.post(
@@ -55,8 +28,8 @@ test.describe('API for automation exercise from practicesoftwaretesting.com',{ t
     test('login with a valid credentials', async ({ request }) => {
         const loginResponse = await request.post(`${apiBaseUrl}/users/login`, {
             data: { 
-                email: email,
-                password: testData.users.completeUser.password
+                email: user.email,
+                password: user.password
             },
         });
         expect(loginResponse.headers()['content-type']).toContain('application/json');

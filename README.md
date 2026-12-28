@@ -63,10 +63,19 @@ A modern end-to-end testing framework using Playwright and TypeScript for robust
 ### Basic Commands
 
 ```bash
-# Run all tests
+# Run the default suite (excludes tests that write to public services)
 npm test
 
-# Run tests that create accounts on the public practice site
+# Run all tests, including @live-site tests
+npm run test:all
+
+# Run the CI-compatible selection (excludes tests that write to public sites)
+npm run test:ci
+
+# Check TypeScript
+npm run typecheck
+
+# Run tests that write to public practice services
 npm run test:live-site
 
 # Run tests in headed mode (see browser)
@@ -155,10 +164,14 @@ Edit `playwright.config.ts` to customize:
 - **Parallelism**: Configure parallel execution
 - **Reporting**: Customize test reports
 
-The `@live-site` account-creation and logout tests target the public practice site.
-The default GitHub Actions run excludes them because the site may show bot
-verification to CI browsers. Run them locally with `npm run test:live-site`;
-they may still be blocked by the site's security checks.
+Tests tagged `@live-site` create or update records on public practice services.
+The default test commands and GitHub Actions exclude them. Run them locally with
+`npm run test:live-site` only when intentionally exercising those writes; browser
+tests may still be blocked by the site's security checks.
+
+## Copilot workflow
+
+See [docs/ai-testing-workflow.md](docs/ai-testing-workflow.md) for the repository's Copilot instructions, skills, safe test workflow, and validation commands.
 
 ### TypeScript Configuration
 
