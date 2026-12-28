@@ -1,6 +1,7 @@
 import { Page, Locator, expect } from '@playwright/test';
 import { BasePage } from './BasePage';
 import { testData } from '../../tests/fixtures/test-data';
+import type { UserFixture } from '../../tests/fixtures/test-data';
 
 export class ProfilePage extends BasePage {
   readonly firstNameInput: Locator;
@@ -34,7 +35,7 @@ export class ProfilePage extends BasePage {
     await this.page.goto('/account/profile');
   }
 
-  async updateUserProfile(userData: any, email: string) {
+  async updateUserProfile(userData: UserFixture): Promise<void> {
     await expect(this.firstNameInput).toHaveValue(testData.users.completeUser.first_name);
     await this.fillInput(this.firstNameInput, userData.first_name);
     await this.fillInput(this.lastNameInput, userData.last_name);
