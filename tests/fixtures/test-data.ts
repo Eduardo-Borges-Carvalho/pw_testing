@@ -1,5 +1,9 @@
 import { randomUUID } from 'node:crypto';
 
+function createTestPassword(): string {
+  return `P-${randomUUID().replace(/-/g, '').slice(0, 14)}!9a`;
+}
+
 export type UserFixture = {
   first_name: string;
   last_name: string;
@@ -20,7 +24,7 @@ export const testData = {
   users: {
     validUser: {
       email: 'valid@example.com',
-      password: 'ExamplePassword123!',
+      password: createTestPassword(),
       firstName: 'Taylor',
       lastName: 'Sample'
     },
@@ -30,7 +34,7 @@ export const testData = {
       dob: '1990-01-01',
       phone: '2025550100',
       email: 'sample@example.com',
-      password: 'ExamplePassword123!',
+      password: createTestPassword(),
       address: {
         street: '100 Example Street',
         city: 'Example City',
@@ -45,7 +49,7 @@ export const testData = {
       dob: '1991-02-02',
       phone: '2025550101',
       email: 'updated@example.com',
-      password: 'ExamplePassword123!',
+      password: createTestPassword(),
       address: {
         street: '200 Example Avenue',
         city: 'Sample City',
@@ -78,6 +82,7 @@ export function createUserFixture(
   const base: UserFixture = {
     ...testData.users.completeUser,
     email: `playwright-${randomUUID()}@example.com`,
+    password: createTestPassword(),
     address: { ...testData.users.completeUser.address },
   };
 

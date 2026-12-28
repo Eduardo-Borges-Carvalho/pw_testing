@@ -22,6 +22,10 @@ Copilot's repository rules are in `.github/copilot-instructions.md`. Task-specif
 5. Run the affected test and `npm run typecheck`; use `npm run test:ci` for the broader CI-compatible selection when appropriate.
 6. Run `npm run test:live-site` only when intentionally exercising tests that write to public services. Review their effects and results yourself.
 
+## VS Code Test Explorer
+
+The `--grep-invert @live-site` filter belongs to the npm/CLI command; it is not automatically applied when Test Explorer directly runs a selected test. Selecting a browser/API project or an individual test can therefore run `@live-site` tests. The “Show browser” option only changes whether the browser is visible; it does not filter tests. Check the test tag before running it, and use `npm test` for the default filtered selection.
+
 ## Useful commands
 
 | Purpose | Command |

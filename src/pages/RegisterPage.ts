@@ -48,9 +48,9 @@ export class RegisterPage extends BasePage {
     await this.fillInput(this.postalCodeInput, userData.address.postal_code);
     await this.fillInput(this.houseNumberInput, '222');
     await this.phoneInput.click();
-    await this.fillInput(this.streetInput, userData.address.street);
-    await this.fillInput(this.cityInput, userData.address.city);
-    await this.fillInput(this.stateInput, userData.address.state);
+    await expect(this.streetInput).toHaveValue(/.+/);
+    await expect(this.cityInput).toHaveValue(/.+/);
+    await expect(this.stateInput).toHaveValue(/.+/);
     await this.fillInput(this.phoneInput, userData.phone);
     await this.fillInput(this.emailInput, userData.email);
     await this.fillInput(this.passwordInput, userData.password);
